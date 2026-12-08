@@ -3,32 +3,51 @@
 The following table lists open source software, which can be installed on Linux server to create an appliance and replace vendor's proprietary hardware.
 <br> :white_check_mark: `Hardware server` + `linux` + `open source software` = `appliance`
 
+> Last reviewed: **December 2026**. Projects marked :warning: are archived or no longer maintained and are kept for reference only; a maintained successor is listed next to each one where there is one.
+
 |cybersecurity function                                          |open source software                                                  |
 |----------------------------------------------------------------|----------------------------------------------------------------------|
-|`firewall`                                                      |`opnsense` `pfsense` `VyOS` `ClearOS` `ipfire` `zentyal` `webadmin` `cockpit` `xWRT` |
-|`WAF`                                                           |`modsecurity` `ironbee` `NAXSI` `shadow daemon` `vulture` `bunkerweb`                |
-|`NGFW`                                                          |`OPNSense` `pfsense` `ipfire` `nethsecurity`                                         |
-|`web proxy` `url filtering` `content filtering`                 |`squid` `squid guard` `dans guarding`                                                |
-|`SSL offloader` `reverse proxy`                                 |`HAproxy` `traefik` `nginx` `varnish` `apache traffic server` `pound`.               |
-|`unified access gateway` `identity gateway` `app gateway`       |`OpenIG` `OWASP application gateway`                                                 |
-|`DPI tools`  `AppID` `application visibility`                   |`nDPI` `nTop`                                                                        |
-|`VPN`                                                           |`open vpn` `wireguard`                                                               |
-|`IDS` `IPS` `threat detection` `threat defence` `malicious activity detection` `online traffic scanning`|`snort` `suricata` `zeek` `sensei` `slips`   | 
-|`antispam` `spam filtering` `mail gateway` `phishing prevention` `email threat prevention` |`spam assasin` `mail scanner` `ASSP` `proxmox` `orange assasin`    |
-|`sandbox` `threat sandboxing`                                   |`cuckoo` `firejail`                                                          |
-|`antiDDoS`                                                      |`gatekeeper` `fastnetmon` `crowdsec`                                         |
-|`antivirus`                                                     |`clamAV`                                                                     |
+|`firewall`                                                      |`OPNsense` `pfSense CE` `VyOS` `IPFire` `OpenWrt` `NethSecurity` `Zentyal` `Webmin` `Cockpit` `ClearOS`:warning: |
+|`WAF`                                                           |`ModSecurity` (now OWASP) `Coraza` (OWASP) `BunkerWeb` `Vulture` `NAXSI` (community fork) `IronBee`:warning: `Shadow Daemon`:warning: |
+|`NGFW`                                                          |`OPNsense` `pfSense CE` `IPFire` `NethSecurity`                                      |
+|`web proxy` `url filtering` `content filtering`                 |`Squid` `e2guardian` `ufdbGuard` `SquidGuard`:warning: `DansGuardian`:warning:       |
+|`SSL offloader` `reverse proxy`                                 |`HAProxy` `Traefik` `nginx` `Varnish` `Apache Traffic Server` `Pound`                |
+|`unified access gateway` `identity gateway` `app gateway`       |`OpenIG` (Open Identity Platform) `OWASP application gateway`                        |
+|`DPI tools`  `AppID` `application visibility`                   |`nDPI` `ntop`                                                                        |
+|`VPN`                                                           |`OpenVPN` `WireGuard`                                                                |
+|`IDS` `IPS` `threat detection` `threat defence` `malicious activity detection` `online traffic scanning`|`Snort` `Suricata` `Zeek` `Slips`   |
+|`antispam` `spam filtering` `mail gateway` `phishing prevention` `email threat prevention` |`SpamAssassin` `MailScanner` `ASSP` `Proxmox Mail Gateway` `OrangeAssassin`:warning: |
+|`sandbox` `threat sandboxing`                                   |`CAPEv2` `Cuckoo`:warning: (`Firejail` = application isolation, not malware analysis) |
+|`antiDDoS`                                                      |`Gatekeeper` `FastNetMon` `CrowdSec`                                         |
+|`antivirus`                                                     |`ClamAV`                                                                     |
+
+### Status notes (December 2026)
+
+- **ModSecurity** – Trustwave ended its support on 1 July 2024 and handed the project to OWASP in January 2024. It is still developed under OWASP. **OWASP Coraza** (Go, compatible with ModSecurity rules and the OWASP CRS) is the newer engine the CRS team is focusing on.
+- **NAXSI** – the original `nbs-system/naxsi` repository was archived on 8 Nov 2023. Development continues in the `wargio/naxsi` fork.
+- **Shadow Daemon** – the repository was archived on 23 Jul 2023.
+- **IronBee** – no active development for many years. Treat it as historical.
+- **DansGuardian** – no longer maintained. Its successor is **e2guardian**.
+- **SquidGuard** – the last upstream release is 1.4 (2009). Distributions patch it, but upstream is dormant. **ufdbGuard** is a maintained alternative.
+- **Sensei** – removed from the IDS/IPS row. It was renamed **Zenarmor** in 2021 and is a commercial plugin for OPNsense (it has a free tier), not open source.
+- **Cuckoo Sandbox** – the 2.x repository was archived in April 2021 and is unmaintained. **CAPEv2** is the maintained, Cuckoo-derived sandbox.
+- **OrangeAssassin** (a Python port of SpamAssassin) – dormant. Use **Apache SpamAssassin**.
+- **ClearOS** – discontinued. The last release dates from 2020–2021, and it is based on CentOS 7, which reached end of life on 30 Jun 2024. Do not use it for new deployments.
+- **OpenIG** – ForgeRock's open-source line ended. The open-source project continues under the **Open Identity Platform** community.
 
 # Open Source firewall (and router+fw) operating system comparison
-|firewall<br>distro |linux<br>distro        |packet manager|latest release|techological<br>stack                       |arch       |comments            |
+|firewall<br>distro |base<br>distro         |package manager|latest release (as of Dec 2026)|technological<br>stack           |arch       |comments            |
 |-------------------|-----------------------|--------------|--------------|--------------------------------------------|-----------|--------------------|
-|opnsense<br>pfsense|xBSD                   |yes           |2025          |`JavaScript` `PHP` `Shell`                  |`x86`        |One of the most common products, a fairly simple and logical core. Firewall, QOS are implemented differently from linux. There are performance and hardware issues (NICs)|
-|VyoS               |Debian 10              |monolthic+deb |2025          |`Python/Django` `Perl`                    |`x86` `ARM` |More router than a firewall. Has server control tools. Has CLI.| 
-|ClearOS            |RHEL/CentOS            |rpm           |2020          |`JavaScript` `PHP` `Shell` `C++` `Python` |`x86`        |More of a server management tool than a firewall. Although they are affiliated with HP. Possible to use with Cockpit.|
-|ipfire             |linux                  |no            |2025          |`Perl(Raku)` `C` `Shell`                   |`x86` `ARM`|Specialized distribution  for creating a firewall|
-|zentyal            |ubuntu                 |dpkg          |2021          |`JavaScript` `Perl` `Shell`                  |`x86`        |More server management tool than a firewall|
-|webadmin           |any, works on Debian 10|any           |2025          |`Perl`                                         |`many`       |More server management tool than a firewall. Firewall interface is limited.|
-|cockpit            |any, works on Debian 10|any           |2025          |`JavaScript` `C` `Python`                    |`many`       |A more modern analogue of Webmin|
-|xWRT               |linux                  |ipkg          |2025          |`JavaScript` `C` `Lua`                       |`ARM` `MIPS`|Solution for creating a firewall on low end hardware|
+|OPNsense<br>pfSense CE|FreeBSD             |pkg           |OPNsense 26.7 (Jul 2026)<br>pfSense CE 2.8.1 (2025)|`PHP` `JavaScript` `Python` `Shell`|`x86`|One of the most common products, a fairly simple and logical core. Firewall and QoS are implemented differently from Linux (pf/ipfw). There are performance and hardware (NIC driver) issues. OPNsense ships two releases a year (Jan/Jul); pfSense CE is updated much less often than the commercial pfSense Plus.|
+|VyOS               |Debian 12 (Bookworm)   |image-based (deb inside)|1.5 LTS "Circinus" (Mar 2026)|`Python` (legacy `Perl` being removed) |`x86` `ARM` |More router than a firewall. Has a Junos-like CLI and an HTTP API. LTS images are for subscribers; free rolling/Stream builds and the source code are public.|
+|ClearOS :warning:  |RHEL/CentOS 7          |rpm           |7.9 (2020–2021), discontinued|`JavaScript` `PHP` `Shell` `C++` `Python` |`x86`        |**Discontinued.** More a server management tool than a firewall. It was once sold with HPE servers. Its CentOS 7 base reached EOL in June 2024.|
+|IPFire             |own (built from scratch)|Pakfire      |2.29 Core Update 202 (Jun 2026)|`Perl` `C` `Shell`                 |`x86` `ARM64` (`RISC-V` experimental)|Specialised distribution for building a firewall. Recent updates added native WireGuard, Suricata 8 IPS and a DNS firewall (IPFire DBL).|
+|Zentyal            |Ubuntu 24.04 LTS       |apt/dpkg      |8.1 (Mar 2026)|`JavaScript` `Perl` `Shell`                  |`x86`        |More a server management tool (AD/domain, mail) than a firewall|
+|Webmin             |any (Debian, RHEL, …)  |any           |2.680 (Nov 2026)|`Perl`                                       |`many`       |More a server management tool than a firewall. The firewall interface is limited, but a new nftables module was added in 2026.|
+|Cockpit            |any (Debian, RHEL, …)  |any           |2026 (frequent releases)|`JavaScript` `C` `Python`            |`many`       |A more modern counterpart to Webmin, sponsored by Red Hat|
+|OpenWrt            |own (embedded Linux)   |apk (since 25.12; opkg before)|25.12 (Mar 2026)|`C` `Lua` `JavaScript` (LuCI)|`ARM` `MIPS` `x86`|Solution for building a firewall on low-end hardware. 24.10 stops receiving security updates after Sep 2026.|
+|NethSecurity       |OpenWrt 24.10          |opkg (follows OpenWrt)|8.7.x (2025)|`Python` `JavaScript` `Shell`     |`x86`        |Ready-made UTM firewall from Nethesis, built on OpenWrt; successor to the NethServer 7 firewall. Community edition is free; subscriptions add services.|
 
-Findings: No open-source analogue for `Cisco Security Manager.`
+### Findings
+- There is no complete open-source counterpart to `Cisco Security Manager` (centralised multi-vendor firewall policy management). Partial options exist: `Firewall Builder` (GUI policy compiler for iptables/PF/Cisco ASA/IOS ACL, no longer actively developed) and `NetSPoC` (a topology-aware policy compiler originally written to replace Cisco Secure Policy Manager). Commercial NSPM tools (FireMon, Tufin, AlgoSec) cover this space.
+- Pick projects that are maintained. Several tools that used to be popular (Cuckoo, DansGuardian, SquidGuard, NAXSI upstream, Shadow Daemon, ClearOS) no longer get security fixes.
